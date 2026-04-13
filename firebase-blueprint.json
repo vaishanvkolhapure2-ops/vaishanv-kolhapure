@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores player profile information, stats, and currency.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Player's display name" },
+        "photoURL": { "type": "string", "description": "Player's avatar URL" },
+        "level": { "type": "number", "description": "Player level" },
+        "exp": { "type": "number", "description": "Experience points" },
+        "coins": { "type": "number", "description": "In-game currency" },
+        "diamonds": { "type": "number", "description": "Premium currency" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "kills": { "type": "number" },
+            "wins": { "type": "number" },
+            "matchesPlayed": { "type": "number" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Match": {
+      "title": "Match Record",
+      "description": "Stores results of a completed match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "playerUid": { "type": "string" },
+        "kills": { "type": "number" },
+        "rank": { "type": "number" },
+        "duration": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "playerUid", "kills", "rank"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual player profiles"
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Historical match data"
+    }
+  }
+}
